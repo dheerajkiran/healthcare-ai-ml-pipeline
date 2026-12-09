@@ -1,0 +1,26 @@
+{
+  "features": [
+    "days_since_registration",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "provider_rejection_rate",
+    "visit_month",
+    "visit_dayofweek",
+    "high_cost_visit_flag"
+  ],
+  "high_cost_threshold": 28398.065000000002,
+  "base_columns": 20,
+  "enriched_columns": 30,
+  "diagnostic_helpers": [
+    "risk_numeric",
+    "claim_numeric",
+    "is_rejected"
+  ],
+  "limitations": [
+    "Course aggregates use the entire dataset, including future rows.",
+    "Provider rejection rate uses outcome labels; exclude current/future outcomes for training.",
+    "abs(date difference) reproduces the lecture but hides invalid chronology; see data_quality.json.",
+    "High-cost quantile must be fitted using training data only in later modeling.",
+    "Approved amount and payment days are unavailable before claim outcome."
+  ]
+}

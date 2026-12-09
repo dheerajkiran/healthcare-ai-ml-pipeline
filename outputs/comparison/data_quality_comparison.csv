@@ -1,0 +1,3 @@
+dataset,rows,visits_before_registration,bills_before_visit,paid_missing_approved_amount,paid_missing_payment_days,zero_or_negative_los,los_over_30_days,negative_payment_days,payment_days_over_year,missing_approved_amount,missing_payment_days,orphan_visits,orphan_billing
+original,25000,12157,12389,817,459,0,0,0,0,1318,790,0,0
+corrected,25000,0,0,0,0,0,0,0,0,6156,9532,0,0

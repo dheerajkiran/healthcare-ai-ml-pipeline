@@ -1,0 +1,55 @@
+{
+  "rows": 25000,
+  "visits_before_registration": 12157,
+  "bills_before_visit": 12389,
+  "paid_missing_approved_amount": 817,
+  "paid_missing_payment_days": 459,
+  "zero_or_negative_los": 0,
+  "los_over_30_days": 0,
+  "negative_payment_days": 0,
+  "payment_days_over_year": 0,
+  "missing_approved_amount": 1318,
+  "missing_payment_days": 790,
+  "orphan_visits": 0,
+  "orphan_billing": 0,
+  "duplicate_keys": {
+    "patients": 0,
+    "visits": 0,
+    "billing": 0
+  },
+  "missing_by_table": {
+    "patients": {
+      "patient_id": 0,
+      "age": 0,
+      "gender": 0,
+      "city": 0,
+      "insurance_provider": 0,
+      "chronic_flag": 0,
+      "registration_date": 0
+    },
+    "visits": {
+      "visit_id": 0,
+      "patient_id": 0,
+      "visit_date": 0,
+      "department": 0,
+      "visit_type": 0,
+      "length_of_stay_hours": 0,
+      "risk_score": 0,
+      "doctor_id": 0
+    },
+    "billing": {
+      "bill_id": 0,
+      "visit_id": 0,
+      "billed_amount": 0,
+      "approved_amount": 1318,
+      "claim_status": 0,
+      "payment_days": 790,
+      "billing_date": 0
+    }
+  },
+  "missing_payment_days_by_status": {
+    "Paid": 459,
+    "Pending": 208,
+    "Rejected": 123
+  }
+}

@@ -1,0 +1,4 @@
+model,evaluation,accuracy,high_risk_recall,macro_f1,weighted_f1,majority_class
+majority_baseline,in_sample_demonstration,0.4694,0.0,0.21296674379565353,0.2998997686130393,Low
+unweighted,in_sample_demonstration,0.6714,0.6251158480074143,0.6656808063007952,0.6700588009000504,Low
+balanced,in_sample_demonstration,0.65252,0.7405004633920297,0.6485691911369598,0.653678821702463,Low

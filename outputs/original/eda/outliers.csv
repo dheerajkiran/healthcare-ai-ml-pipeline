@@ -1,0 +1,4 @@
+feature,q1,q3,iqr,lower_fence,upper_fence,outlier_count
+length_of_stay_hours,9.96,27.3125,17.3525,-16.068749999999998,53.34125,256
+billed_amount,11582.45,28398.065000000002,16815.615,-13640.9725,53621.4875,373
+payment_days,8.0,17.0,9.0,-5.5,30.5,509

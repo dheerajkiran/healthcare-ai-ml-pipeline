@@ -1,0 +1,12 @@
+.venv
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.runtime/
+.DS_Store
+mlflow.db*
+mlartifacts/
+mlruns/
+logs/
+/models/*.joblib
+deploy/cloud.json

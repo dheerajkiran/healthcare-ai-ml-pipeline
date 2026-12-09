@@ -1,0 +1,15 @@
+Now we are in the billing table rather billing.csv file and this is the financial layer of our system. So every visit generates exactly one billing record. So billing also has 25,000 rows, one per visit. The join key here is the visit ID which is pretty important. And the very first column being this bill.id, bill underscore ID rather, which is the primary key of this entire sheet. Then visit ID being the foreign key which back to visits.
+
+And this is how we connect clinical data to financial data. In real world system, what happens like this join is pretty critical. You can't analyze claim outcomes without understanding what happened during the visit layer. And then we have this the other column which is the billed amount. So here what the hospital charged, so this is going to represent that. So this basically ranges from rupees 500 to nearly 90,000 rupees driven by department to department.
+
+And it actually depends on the length of stay, visit type, whether being an ICU admission to 60 hours of LOS. You know will generate definitely a very different bill from a two hour of OPD consultation. So this is to keep in mind. This is a strong predictor for our claim model. And then we have this approved amount which is that you know what the insurance company actually approved for payment.
+
+And here to notice that this column has missing values and approximately I have kept around 6000 null values over here. Why? Because pending and rejected claims may not have an approved amount yet. And we will handle this carefully and importantly and we will not use this as a feature in our model because it's a post outcome variable. And using it would be a data leakage rather right.
+
+So I'm just trying to avoid that piece. And then we have this claim status and claim status is going to be our second target variable. And that being three values here paid, pending and rejected. And this is what model B predicts here. So will this claim get paid? Will it stay pending? Right. So which you can see here. Right. So and or will it get rejected by the insurance? You never know. Right.
+
+So this is a massive operational problem for hospital finance teams. To handle this because rejected claims mean lost of revenue and predicting rejection before submission gives the finance team time to intervene. So this is pretty strong indicator to have. Then we have this payment days and how many days it took to process the payment. I have kept it, you know, the maximum and minima is like 55 to 1 days and also has null values.
+
+So obviously pending claims cannot have, you know, have any number of days. That means it is not even been paid yet. And again, post outcome variable is going to be pretty different. So we exclude it from the features. Then we have this billing date, right? So when that bill was raised and always the visit date makes sense to have it here. We use this for the time-based split for our claim model.
+
+So likewise, we have covered all the models. Now let's jump to the next video itself. Rather, we have covered all the datasets rather than models. So let's jump to the next video itself.

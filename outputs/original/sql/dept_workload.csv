@@ -1,0 +1,7 @@
+department,total_visits,avg_los_hours,max_los_hours,high_risk_visits
+General,4228,19.43,78.42,839
+ER,4220,19.53,74.81,872
+Neurology,4165,19.72,70.12,846
+Orthopedics,4164,19.66,71.6,842
+Cardiology,4159,19.6,77.42,790
+ICU,4064,19.36,72.47,845
