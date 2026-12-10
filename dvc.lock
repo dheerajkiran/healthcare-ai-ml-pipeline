@@ -1,0 +1,112 @@
+schema: '2.0'
+stages:
+  prepare_schema:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py schema
+    deps:
+    - path: outputs/feature_schema.json
+      hash: md5
+      md5: 445b36a5590f551406d694dd7e32801d
+      size: 5932
+    - path: scripts/dvc_pipeline.py
+      hash: md5
+      md5: dcf1d9e067642b76e435d0d3ba7c5704
+      size: 2544
+    - path: src/claims.py
+      hash: md5
+      md5: 2876ca852ed4022677ec432500423b18
+      size: 12303
+    - path: src/config.py
+      hash: md5
+      md5: f229fde9ce08bcbf66a304c13c3dc6d6
+      size: 1604
+    - path: src/risk.py
+      hash: md5
+      md5: 78264380a87084f25e597b487b74eca0
+      size: 16470
+    outs:
+    - path: outputs/dvc/feature_schema.json
+      hash: md5
+      md5: bba81a78dced6945a86e8472e2de70d0
+      size: 4105
+  train_risk:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py train --model risk
+    deps:
+    - path: outputs/corrected/model_table_engineered.csv
+      hash: md5
+      md5: fb831eb91f3824a8116c5654f43765f8
+      size: 4407829
+    - path: outputs/dvc/feature_schema.json
+      hash: md5
+      md5: bba81a78dced6945a86e8472e2de70d0
+      size: 4105
+    - path: outputs/feature_schema.json
+      hash: md5
+      md5: 445b36a5590f551406d694dd7e32801d
+      size: 5932
+    - path: requirements.txt
+      hash: md5
+      md5: 938eeb29e31bfbfd569188e80f96dbc9
+      size: 15268
+    - path: scripts/dvc_pipeline.py
+      hash: md5
+      md5: dcf1d9e067642b76e435d0d3ba7c5704
+      size: 2544
+    - path: src
+      hash: md5
+      md5: 2b7b07445899f03e8bc111bfba1e0401.dir
+      size: 78867
+      nfiles: 11
+    outs:
+    - path: models/risk_model_complete_pipeline.joblib
+      hash: md5
+      md5: 01a32b2fe07401e62d3be1840053850a
+      size: 2539345
+    - path: outputs/dvc/risk/metrics.json
+      hash: md5
+      md5: 08feb878773ebcf4ab5d69b5f9127dd8
+      size: 277
+    - path: outputs/dvc/risk/run.json
+      hash: md5
+      md5: 369f4950351b53e63651d6e98b260d27
+      size: 400
+  train_claim:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py train --model claim
+    deps:
+    - path: outputs/corrected/model_table_engineered.csv
+      hash: md5
+      md5: fb831eb91f3824a8116c5654f43765f8
+      size: 4407829
+    - path: outputs/dvc/feature_schema.json
+      hash: md5
+      md5: bba81a78dced6945a86e8472e2de70d0
+      size: 4105
+    - path: outputs/feature_schema.json
+      hash: md5
+      md5: 445b36a5590f551406d694dd7e32801d
+      size: 5932
+    - path: requirements.txt
+      hash: md5
+      md5: 938eeb29e31bfbfd569188e80f96dbc9
+      size: 15268
+    - path: scripts/dvc_pipeline.py
+      hash: md5
+      md5: dcf1d9e067642b76e435d0d3ba7c5704
+      size: 2544
+    - path: src
+      hash: md5
+      md5: 2b7b07445899f03e8bc111bfba1e0401.dir
+      size: 78867
+      nfiles: 11
+    outs:
+    - path: models/claim_model_complete_pipeline.joblib
+      hash: md5
+      md5: be5f2a3a824a98489da1831162d25075
+      size: 2925122
+    - path: outputs/dvc/claim/metrics.json
+      hash: md5
+      md5: 88050a6af871e6bb2278f5e93fe8370c
+      size: 282
+    - path: outputs/dvc/claim/run.json
+      hash: md5
+      md5: 506e99ae491d5c5a04a37c7e8452f47a
+      size: 403

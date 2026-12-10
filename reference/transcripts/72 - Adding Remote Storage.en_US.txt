@@ -1,0 +1,21 @@
+All right, so till now what we have been doing is DVC is storing all our data and models into the local cache itself, right? But this is not useful in useful in real world systems, right? Because we are multiple developers or CI CD pipeline need access. So this needs to be distributed as somewhere into that remote storage itself where DVC can push pull and apply all that you know, terminal terminologies over there, right?
+
+So key concept here is DVC stores DVC stores metadata in gate, but actual data is stored in remote location, right? So this is your the main mental model should be there. Now let's go ahead and add this remote repository. So for that, I'm just going to create one folder, right? And I'm first of all going to simulate that sign most of the time giving a CLS. So first of all, I'm going to simulate this by creating this remote folder here.
+
+So let's say that MKDIR and DVC storage, I'm going to say DVC storage, right? It has created and now I will just say that DVC remote add and I'm just going to set this by default. So that's why I'm using this dash D and to local storage to local store rather. And then I will say that DVC storage, we have created this DVC storage. So let me first do that.
+
+Setting a local store as default remote, right? So what we have done here is we are creating a remote name local store and setting its default and right now it is a local folder, but in real systems, it would be as three or as your blob or GCS anything. So that's what I said, like first of all, I'm trying to simulate this and give you a behavior that you are actually sitting in AWS S3 and don't worry about that.
+
+We will come to that S3 part also at the latest part of this section, right? And then we will see that how to put there. So if you understand this, that will be a cakewalk, that is just a configuration and that just, you know, going to need that connection over there. And if you just go to that, let's say here in DVC config. So once you open this file, so now you see that this has taken our configuration, right?
+
+And this is the main thing. That means your till now, everything is correct. Now what's the next thing here, right? So the next thing will be that I will just say that run this command DVC push, right? So you see that six files post and into that remote repository. So it has taken all the tracked files, data set plus models from cache and uploads them to the remote storage.
+
+And if you open this DVC storage, you see that all files have been pushed here. So and the hash folder structure, you can see already there. So this is there. So that is successful. Now let's go ahead and try to simulate this real world scenario. So what I'm just going to do here is I'm going to remap DVC cache and you know, and now I'll try to see the model.
+
+So what I'm just going to have here is remap. I say this remap, many people said, RM dash wrap, right? So whatever is that dot DVC slash cache. So it's gone. And that's gone right now. The thing here is, here, we need to also print this. Now let's try printing this models here. So I mean, in actual case, what happens, so this models is coming from here, right?
+
+So which is there, right? But the thing here is, let's say if you have something which is and part of cache, right? And that has gone missing. So in that case, how would you do that? So there is one way to do that, that is where your pool command comes into picture. And when you do this DVC pool, so this is going to fetch the same thing from your remote repository.
+
+And that is where your cache has been restored, which was getting tracked here, right? So that is the main thing, right? So that is how you are going to reproduce that thing. So all files under models star is going to be part of their itself, right? So and that's the main agenda of this, like when you run this push to report repository, you are making sure that your data set is intact, you are not losing anything like a good thing, right?
+
+And you lost the file somehow. And then you need to pull that. So it's going to go to the remote section, and it's going to download the assets. And that is what exactly

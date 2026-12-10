@@ -1,0 +1,7 @@
+[core]
+    analytics = false
+    remote = localstore
+[cache]
+    type = copy
+['remote "localstore"']
+    url = /Users/dheerajkiran/Desktop/AI System Design and MLOps/healthcare-dvc-storage

@@ -1,0 +1,5 @@
+outs:
+- md5: bd4ef8361637983a4bf2c2faf3c4d42f
+  size: 15133423
+  hash: md5
+  path: claim_model.joblib

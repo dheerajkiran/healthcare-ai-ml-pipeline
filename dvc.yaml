@@ -1,0 +1,41 @@
+stages:
+  prepare_schema:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py schema
+    deps:
+      - scripts/dvc_pipeline.py
+      - outputs/feature_schema.json
+      - src/config.py
+      - src/risk.py
+      - src/claims.py
+    outs:
+      - outputs/dvc/feature_schema.json
+  train_risk:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py train --model risk
+    deps:
+      - scripts/dvc_pipeline.py
+      - src
+      - requirements.txt
+      - outputs/corrected/model_table_engineered.csv
+      - outputs/feature_schema.json
+      - outputs/dvc/feature_schema.json
+    outs:
+      - models/risk_model_complete_pipeline.joblib
+      - outputs/dvc/risk/run.json
+    metrics:
+      - outputs/dvc/risk/metrics.json:
+          cache: true
+  train_claim:
+    cmd: .venv/bin/python scripts/dvc_pipeline.py train --model claim
+    deps:
+      - scripts/dvc_pipeline.py
+      - src
+      - requirements.txt
+      - outputs/corrected/model_table_engineered.csv
+      - outputs/feature_schema.json
+      - outputs/dvc/feature_schema.json
+    outs:
+      - models/claim_model_complete_pipeline.joblib
+      - outputs/dvc/claim/run.json
+    metrics:
+      - outputs/dvc/claim/metrics.json:
+          cache: true

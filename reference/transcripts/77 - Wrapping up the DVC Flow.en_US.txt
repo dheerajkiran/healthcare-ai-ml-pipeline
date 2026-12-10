@@ -1,0 +1,15 @@
+All right, so now let's see that what is done so far, right? So what we have done here is, you know, this is the complete flow from DVC layer, right? So on the left side, it shows the DVC's job, which triggers the pipeline, run the training script, and then train the models, which is going to save the jobleaf artifact, right, which you can see on the left side.
+
+And that's the DVC's complete responsibility on that piece, which you are going to see that. Now, the moment training finishes here, right, so a cross arrow fires to the right column, right. And this is where your ML flow takes over. And that's why it is important during the pipeline when DVC is running your ML flow server on the other terminal should be running. And it logs the run with all the params and metrics registers and metrics as well and then registers the model which you can see here completely.
+
+And then what happens right, it's going to register register the model in the model registry. And that's where it creates a version entry and then promotes it to that through a staging to the production. And that is where it's also checking the eligibility check with that it's meeting the threshold parameter or not. I mean, it doesn't matter whether you are having any model present in that your registry should be part of the production.
+
+So there should be an eligible eligibility check, which we have already checked into the previous sections like how to do that. And then upon successful promotion, what happens like that gets marked as production. Now there is a dash written arrow at the bottom, which is the payoff that is where is happening that fast API loads the model directly from the production registry URI. So when you retrain and promote a new version, the API pick it up automatically without any code change.
+
+And that is where you see that it's going to come into picture right when we are going next with that fast API section. So there it is going to make more sense to you guys. And in the meantime, if I have to show you that that flow itself, let me just bring this here and yeah, so this is where and you see that like I'm inside models.
+
+And this is the version five, which has been published and the same thing you can see in the terminal. And that is where you if you go inside this version five, you see that this has been promoted to production. And obviously you can see all the stats inside like when it ran through right so there itself you could see that that every stats and everything was there.
+
+And you see this is the one which we have been you know, running there, right? So this is only mean for production other one is the claim one which is if you go back, so you can see that there is a claim also, but that is only sitting for that staging piece. So that's the thing, right? So now, having said that we are done with this particular module, I hope you guys are liking.
+
+Now let's jump to the next section we are we are going to create that API fast API. So let's do that next.

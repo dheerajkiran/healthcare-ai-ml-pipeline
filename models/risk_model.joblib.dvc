@@ -1,0 +1,5 @@
+outs:
+- md5: 01a32b2fe07401e62d3be1840053850a
+  size: 2539345
+  hash: md5
+  path: risk_model.joblib

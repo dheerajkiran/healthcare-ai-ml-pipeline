@@ -1,0 +1,49 @@
+{
+  "push": "Everything is up to date.",
+  "isolated_pull": "A       models/claim_model.joblib\nA       models/claim_model_complete_pipeline.joblib\nA       models/risk_model.joblib\nA       models/risk_model_complete_pipeline.joblib\nA       outputs/corrected/model_table_engineered.csv\nA       outputs/dvc/claim/metrics.json\nA       outputs/dvc/claim/run.json\nA       outputs/dvc/feature_schema.json\nA       outputs/dvc/risk/metrics.json\nA       outputs/dvc/risk/run.json\n9 files fetched and 10 files added",
+  "assets": {
+    "outputs/corrected/model_table_engineered.csv": {
+      "sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+      "restored_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f"
+    },
+    "models/risk_model.joblib": {
+      "sha256": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a",
+      "restored_sha256": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a"
+    },
+    "models/claim_model.joblib": {
+      "sha256": "3ce1b9664fd0112098f4ad92749aaef319a8a0eaaae8af4ce6f63f2d25fa2876",
+      "restored_sha256": "3ce1b9664fd0112098f4ad92749aaef319a8a0eaaae8af4ce6f63f2d25fa2876"
+    },
+    "outputs/dvc/feature_schema.json": {
+      "sha256": "6017665f1912de706bccdaefc023558ff72f5363725e66c8e67c3fa139efe8e6",
+      "restored_sha256": "6017665f1912de706bccdaefc023558ff72f5363725e66c8e67c3fa139efe8e6"
+    },
+    "models/risk_model_complete_pipeline.joblib": {
+      "sha256": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a",
+      "restored_sha256": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a"
+    },
+    "outputs/dvc/risk/run.json": {
+      "sha256": "1eff07a3ff0d7b7b6680defe345c41fb46723e4c14f5913aa751d90ee0984a14",
+      "restored_sha256": "1eff07a3ff0d7b7b6680defe345c41fb46723e4c14f5913aa751d90ee0984a14"
+    },
+    "outputs/dvc/risk/metrics.json": {
+      "sha256": "ac4b994d7329c76939be9c7383da64c44aa209530ac57a5e503eb4dbec46323d",
+      "restored_sha256": "ac4b994d7329c76939be9c7383da64c44aa209530ac57a5e503eb4dbec46323d"
+    },
+    "models/claim_model_complete_pipeline.joblib": {
+      "sha256": "d103bef63922fa507358ac08ad3a83478826581172f9ea4f99fbad15a307995b",
+      "restored_sha256": "d103bef63922fa507358ac08ad3a83478826581172f9ea4f99fbad15a307995b"
+    },
+    "outputs/dvc/claim/run.json": {
+      "sha256": "a00d9c46a73702f16145255ef15c6d10d8788c6df8c98a514c753286834bf32a",
+      "restored_sha256": "a00d9c46a73702f16145255ef15c6d10d8788c6df8c98a514c753286834bf32a"
+    },
+    "outputs/dvc/claim/metrics.json": {
+      "sha256": "fcada19cfaed8f39a2f75cc241c7d53b5f6bf036247a53f0d4c9a6337f8d423e",
+      "restored_sha256": "fcada19cfaed8f39a2f75cc241c7d53b5f6bf036247a53f0d4c9a6337f8d423e"
+    }
+  },
+  "status": {},
+  "unchanged_repro": "Stage 'prepare_schema' didn't change, skipping\n'outputs/corrected/model_table_engineered.csv.dvc' didn't change, skipping\nStage 'train_risk' didn't change, skipping\nStage 'train_claim' didn't change, skipping\nData and pipelines are up to date.",
+  "source_files_deleted": false
+}
