@@ -1,0 +1,18 @@
+{
+  "schema": "outputs/feature_schema.json",
+  "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+  "models": {
+    "risk": {
+      "path": "models/risk_model.joblib",
+      "rows_checked": 5184,
+      "predictions_equal": true,
+      "sha256": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a"
+    },
+    "claim": {
+      "path": "models/claim_model.joblib",
+      "rows_checked": 5021,
+      "predictions_equal": true,
+      "sha256": "3ce1b9664fd0112098f4ad92749aaef319a8a0eaaae8af4ce6f63f2d25fa2876"
+    }
+  }
+}

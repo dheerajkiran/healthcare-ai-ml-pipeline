@@ -1,0 +1,33 @@
+{
+  "Paid": {
+    "precision": 0.5544712208723361,
+    "recall": 1.0,
+    "f1-score": 0.7133888532991672,
+    "support": 2784.0
+  },
+  "Pending": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1193.0
+  },
+  "Rejected": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1044.0
+  },
+  "accuracy": 0.5544712208723361,
+  "macro avg": {
+    "precision": 0.18482374029077872,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.23779628443305575,
+    "support": 5021.0
+  },
+  "weighted avg": {
+    "precision": 0.307438334775659,
+    "recall": 0.5544712208723361,
+    "f1-score": 0.3955535884455052,
+    "support": 5021.0
+  }
+}

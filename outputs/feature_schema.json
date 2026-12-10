@@ -1,0 +1,207 @@
+{
+  "risk_model_features": [
+    "age",
+    "gender",
+    "city",
+    "insurance_provider",
+    "chronic_flag",
+    "department",
+    "visit_type",
+    "doctor_id",
+    "length_of_stay_hours",
+    "days_since_registration",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "visit_month",
+    "visit_dayofweek"
+  ],
+  "claim_model_features": [
+    "age",
+    "gender",
+    "city",
+    "insurance_provider",
+    "chronic_flag",
+    "department",
+    "visit_type",
+    "doctor_id",
+    "length_of_stay_hours",
+    "risk_score",
+    "billed_amount",
+    "days_since_registration",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "provider_rejection_rate",
+    "visit_month",
+    "visit_dayofweek",
+    "high_cost_visit_flag"
+  ],
+  "risk_target": "risk_score",
+  "claim_target": "claim_status",
+  "risk_time_column": "visit_date",
+  "claim_time_column": "billing_date",
+  "split_strategy": "earliest approximately 80 percent train, latest approximately 20 percent test; complete cutoff day in test",
+  "schema_version": 1,
+  "export_policy": "Fixed course Random Forest models, fitted only on training partitions; no test-based winner selection or full-data refit.",
+  "models": {
+    "risk": {
+      "artifact": "models/risk_model.joblib",
+      "estimator": "RandomForestClassifier",
+      "protocol": "lecture",
+      "features": [
+        "age",
+        "gender",
+        "city",
+        "insurance_provider",
+        "chronic_flag",
+        "department",
+        "visit_type",
+        "doctor_id",
+        "length_of_stay_hours",
+        "days_since_registration",
+        "visit_frequency",
+        "avg_los_per_patient",
+        "visit_month",
+        "visit_dayofweek"
+      ],
+      "numeric_features": [
+        "age",
+        "chronic_flag",
+        "length_of_stay_hours",
+        "days_since_registration",
+        "visit_frequency",
+        "doctor_id",
+        "avg_los_per_patient",
+        "visit_month",
+        "visit_dayofweek"
+      ],
+      "categorical_features": [
+        "gender",
+        "city",
+        "insurance_provider",
+        "department",
+        "visit_type"
+      ],
+      "input_dtypes": {
+        "age": "int64",
+        "gender": "object",
+        "city": "object",
+        "insurance_provider": "object",
+        "chronic_flag": "int64",
+        "department": "object",
+        "visit_type": "object",
+        "doctor_id": "int64",
+        "length_of_stay_hours": "float64",
+        "days_since_registration": "int64",
+        "visit_frequency": "int64",
+        "avg_los_per_patient": "float64",
+        "visit_month": "int64",
+        "visit_dayofweek": "int64"
+      },
+      "output_classes": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "output_type": "string label",
+      "train_rows": 19816,
+      "test_rows": 5184,
+      "train_period": [
+        "2025-01-21",
+        "2026-01-01"
+      ],
+      "test_period": [
+        "2026-01-02",
+        "2026-01-20"
+      ],
+      "preprocessing": "fitted median numeric imputer; most-frequent categorical imputer; one-hot encoder with unknown categories ignored",
+      "limitation": "Retrospective course features: final LOS and whole-dataset patient aggregates. Not an arrival-time model."
+    },
+    "claim": {
+      "artifact": "models/claim_model.joblib",
+      "estimator": "RandomForestClassifier",
+      "protocol": "lecture",
+      "features": [
+        "age",
+        "gender",
+        "city",
+        "insurance_provider",
+        "chronic_flag",
+        "department",
+        "visit_type",
+        "doctor_id",
+        "length_of_stay_hours",
+        "risk_score",
+        "billed_amount",
+        "days_since_registration",
+        "visit_frequency",
+        "avg_los_per_patient",
+        "provider_rejection_rate",
+        "visit_month",
+        "visit_dayofweek",
+        "high_cost_visit_flag"
+      ],
+      "numeric_features": [
+        "age",
+        "chronic_flag",
+        "doctor_id",
+        "length_of_stay_hours",
+        "billed_amount",
+        "days_since_registration",
+        "visit_frequency",
+        "avg_los_per_patient",
+        "provider_rejection_rate",
+        "visit_month",
+        "visit_dayofweek",
+        "high_cost_visit_flag"
+      ],
+      "categorical_features": [
+        "gender",
+        "city",
+        "insurance_provider",
+        "department",
+        "visit_type",
+        "risk_score"
+      ],
+      "input_dtypes": {
+        "age": "int64",
+        "gender": "object",
+        "city": "object",
+        "insurance_provider": "object",
+        "chronic_flag": "int64",
+        "department": "object",
+        "visit_type": "object",
+        "doctor_id": "int64",
+        "length_of_stay_hours": "float64",
+        "risk_score": "object",
+        "billed_amount": "float64",
+        "days_since_registration": "int64",
+        "visit_frequency": "int64",
+        "avg_los_per_patient": "float64",
+        "provider_rejection_rate": "float64",
+        "visit_month": "int64",
+        "visit_dayofweek": "int64",
+        "high_cost_visit_flag": "int64"
+      },
+      "output_classes": [
+        "Paid",
+        "Pending",
+        "Rejected"
+      ],
+      "output_type": "string label",
+      "train_rows": 19979,
+      "test_rows": 5021,
+      "train_period": [
+        "2025-01-28",
+        "2026-01-16"
+      ],
+      "test_period": [
+        "2026-01-17",
+        "2026-01-20"
+      ],
+      "preprocessing": "fitted median numeric imputer; most-frequent categorical imputer; one-hot encoder with unknown categories ignored",
+      "limitation": "Retrospective course features: outcome-derived insurer rate, whole-dataset patient aggregates, and global cost threshold. Not a validated pre-submission model."
+    }
+  },
+  "claim_risk_input": "Observed risk_score assumed available at billing; no evaluated chain of predicted risk feeding claim inference.",
+  "source_table_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f"
+}

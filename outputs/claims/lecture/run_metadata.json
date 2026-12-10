@@ -1,0 +1,50 @@
+{
+  "protocol": "lecture",
+  "dataset": "corrected",
+  "features": [
+    "age",
+    "gender",
+    "city",
+    "insurance_provider",
+    "chronic_flag",
+    "department",
+    "visit_type",
+    "doctor_id",
+    "length_of_stay_hours",
+    "risk_score",
+    "billed_amount",
+    "days_since_registration",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "provider_rejection_rate",
+    "visit_month",
+    "visit_dayofweek",
+    "high_cost_visit_flag"
+  ],
+  "target": "claim_status",
+  "time_column": "billing_date",
+  "train_rows": 19979,
+  "test_rows": 5021,
+  "train_period": [
+    "2025-01-28",
+    "2026-01-16"
+  ],
+  "test_period": [
+    "2026-01-17",
+    "2026-01-20"
+  ],
+  "split_rule": "earliest approximately 80%; entire cutoff billing day goes to test",
+  "label_mapping": {
+    "Paid": 0,
+    "Pending": 1,
+    "Rejected": 2
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "evaluation": "retrospective_course_features",
+  "limitation": "Synthetic teaching data. Billing date is a proxy for submission; outcome-resolution times are absent. Observed risk_score is assumed known at billing, not a prediction from the risk model. Training-label availability cannot be proven from these files."
+}

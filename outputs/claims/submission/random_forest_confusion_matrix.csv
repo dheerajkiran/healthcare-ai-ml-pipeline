@@ -1,0 +1,4 @@
+actual / predicted,Paid,Pending,Rejected
+Paid,1924,380,480
+Pending,628,253,312
+Rejected,496,201,347
