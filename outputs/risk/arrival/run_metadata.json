@@ -1,0 +1,56 @@
+{
+  "protocol": "arrival",
+  "dataset": "corrected",
+  "features": [
+    "age",
+    "gender",
+    "city",
+    "insurance_provider",
+    "chronic_flag",
+    "department",
+    "visit_type",
+    "doctor_id",
+    "days_since_registration",
+    "visit_frequency",
+    "visit_month",
+    "visit_dayofweek"
+  ],
+  "evaluation": "future_held_out_arrival_features",
+  "label_mapping": {
+    "High": 0,
+    "Low": 1,
+    "Medium": 2
+  },
+  "train_rows": 19816,
+  "test_rows": 5184,
+  "train_period": [
+    "2025-01-21",
+    "2026-01-01"
+  ],
+  "test_period": [
+    "2026-01-02",
+    "2026-01-20"
+  ],
+  "split_rule": "earliest approximately 80%; entire cutoff day goes to test",
+  "seed": 42,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "limitation": "Synthetic teaching data; recurring patients may appear in both sets. Arrival uses prior visits as observed, with department/doctor/visit type assumed known. No clinical validation.",
+  "tuning": {
+    "best_params": {
+      "classifier__n_estimators": 200,
+      "classifier__min_samples_split": 10,
+      "classifier__min_samples_leaf": 1,
+      "classifier__max_depth": 12
+    },
+    "best_cv_weighted_f1": 0.9177253061843298,
+    "n_iter": 10,
+    "scoring": "f1_weighted",
+    "cv": "expanding distinct-date windows"
+  }
+}
