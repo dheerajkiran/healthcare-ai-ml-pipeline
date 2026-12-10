@@ -13,6 +13,7 @@ from api.schemas.claim_schema import CLAIM_EXAMPLE, ClaimPredictionRequest
 from api.schemas.risk_schema import RISK_EXAMPLE, RiskPredictionRequest
 from api.services.model_loader import LoadedModel, ModelStore
 from api.services.predictor import predict_result
+from monitoring.logger import PredictionLogger
 from src.course import ROOT
 from ui import gradio_app as ui
 
@@ -26,8 +27,9 @@ def live_store():
 
 
 @pytest.fixture(scope="module")
-def client(live_store):
-    with TestClient(create_app(live_store)) as value:
+def client(live_store, tmp_path_factory):
+    events = PredictionLogger(ROOT, log_dir=tmp_path_factory.mktemp("serving-test-logs"))
+    with TestClient(create_app(live_store, events)) as value:
         yield value
 
 

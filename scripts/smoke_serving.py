@@ -22,7 +22,7 @@ def main():
     health = requests.get(f"{base}/health", timeout=20)
     health.raise_for_status()
     assert health.json()["status"] == "ready"
-    store = ModelStore(ROOT, source=os.environ.get("MODEL_SOURCE", "local"))
+    store = ModelStore(ROOT, source=os.environ.get("MODEL_SOURCE", "registry"))
     store.load_all()
     report = {"api": base, "health": health.json(), "predictions": {}, "payloads": {}}
     for task, payload in (("risk", RISK_EXAMPLE), ("claim", CLAIM_EXAMPLE)):

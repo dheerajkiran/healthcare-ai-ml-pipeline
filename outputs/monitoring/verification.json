@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-11T00:21:30.183727+00:00",
+  "lecture_scope": "92\u201398; cumulative 1\u201398",
+  "pytest": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 89,
+    "failed": 0,
+    "warnings": 1,
+    "duration_seconds": 151.83,
+    "warning": "Third-party MLflow/SQLAlchemy noload deprecation"
+  },
+  "notebooks": {
+    "total": 12,
+    "all_code_cells_executed": true,
+    "error_outputs": 0,
+    "executed_this_extension": [
+      "10_FastAPI_and_Gradio.ipynb",
+      "11_Prediction_Logging_and_Drift.ipynb"
+    ],
+    "overview": "Updated scope prose; unchanged verified code outputs preserved"
+  },
+  "dvc_status": {},
+  "gradio_browser": {
+    "risk": {
+      "prediction": "Medium",
+      "confidence": "51.5%",
+      "matches_api": true,
+      "screenshot": "gradio-risk.png"
+    },
+    "claim": {
+      "prediction": "Pending",
+      "confidence": "40.1%",
+      "matches_api": true,
+      "screenshot": "gradio-claim.png"
+    }
+  },
+  "demo": {
+    "empty": {
+      "status": "insufficient_data",
+      "records_used": 0,
+      "psi": null
+    },
+    "stable": {
+      "status": "stable",
+      "records_used": 100,
+      "psi": 9.12008237734531e-06
+    },
+    "shifted": {
+      "status": "significant_drift",
+      "records_used": 20,
+      "psi": 12.433346581062757
+    }
+  },
+  "http_receipt": "outputs/monitoring/http_smoke_test.json",
+  "automatic_retraining": false
+}

@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "task": "risk",
+      "model_name": "HealthcareRiskRFModel",
+      "model_version": "7",
+      "model_source": "mlflow_registry",
+      "run_id": "09e95a9004934d14be457877e8ddabce",
+      "schema_version": 1,
+      "training": {
+        "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+        "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+        "train_rows": 19816,
+        "test_rows_excluded": 5184,
+        "time_column": "visit_date",
+        "train_period": [
+          "2025-01-21",
+          "2026-01-01"
+        ],
+        "test_period_excluded": [
+          "2026-01-02",
+          "2026-01-20"
+        ],
+        "split_strategy": "chronological_complete_cutoff_day_in_test",
+        "features_are_retrospective_synthetic_course_data": true
+      },
+      "features": {
+        "age": {
+          "interior_edges": [
+            10.0,
+            19.0,
+            26.50000000000091,
+            35.0,
+            45.0,
+            53.0,
+            62.0,
+            72.0,
+            81.0
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1947,
+            1980,
+            2018,
+            1781,
+            2118,
+            1878,
+            2017,
+            2112,
+            1782,
+            2183,
+            0
+          ],
+          "expected_distribution": [
+            0.09825393621316109,
+            0.09991925716592652,
+            0.10183689947517158,
+            0.08987686717803794,
+            0.10688332660476382,
+            0.09477190149374243,
+            0.10178643520387566,
+            0.1065805409769883,
+            0.08992733144933387,
+            0.11016350423899879,
+            0.0
+          ]
+        },
+        "length_of_stay_hours": {
+          "interior_edges": [
+            8.63,
+            12.04,
+            15.04,
+            18.1,
+            21.59,
+            26.17,
+            31.37,
+            37.96,
+            50.894999999999996
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1976,
+            1981,
+            1984,
+            1971,
+            1995,
+            1979,
+            1980,
+            1986,
+            1982,
+            1982,
+            0
+          ],
+          "expected_distribution": [
+            0.09971740008074284,
+            0.09996972143722245,
+            0.10012111425111021,
+            0.09946507872426322,
+            0.10067622123536536,
+            0.0998687928946306,
+            0.09991925716592652,
+            0.10022204279370206,
+            0.10002018570851837,
+            0.10002018570851837,
+            0.0
+          ]
+        }
+      },
+      "baseline_id": "a1c7112d0e7cdd556256101bd7dd35c5d97dea1d305e8b1ca99906e8dae9bde5"
+    },
+    {
+      "task": "claim",
+      "model_name": "HealthcareClaimRFModel",
+      "model_version": "4",
+      "model_source": "mlflow_registry",
+      "run_id": "e42c923d40fa4871b7153490f1a4df29",
+      "schema_version": 1,
+      "training": {
+        "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+        "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+        "train_rows": 19979,
+        "test_rows_excluded": 5021,
+        "time_column": "billing_date",
+        "train_period": [
+          "2025-01-28",
+          "2026-01-16"
+        ],
+        "test_period_excluded": [
+          "2026-01-17",
+          "2026-01-20"
+        ],
+        "split_strategy": "chronological_complete_cutoff_day_in_test",
+        "features_are_retrospective_synthetic_course_data": true
+      },
+      "features": {
+        "age": {
+          "interior_edges": [
+            10.0,
+            19.0,
+            26.400000000000546,
+            35.0,
+            45.0,
+            53.0,
+            62.0,
+            72.0,
+            81.0
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1958,
+            2005,
+            2031,
+            1803,
+            2134,
+            1880,
+            2035,
+            2129,
+            1797,
+            2207,
+            0
+          ],
+          "expected_distribution": [
+            0.09800290304820061,
+            0.10035537314179889,
+            0.10165673957655538,
+            0.09024475699484459,
+            0.10681215276039842,
+            0.09409880374393113,
+            0.10185694979728716,
+            0.10656188998448371,
+            0.08994444166374693,
+            0.11046598928875319,
+            0.0
+          ]
+        },
+        "length_of_stay_hours": {
+          "interior_edges": [
+            8.65,
+            12.1,
+            15.05,
+            18.15,
+            21.66,
+            26.228000000000012,
+            31.37,
+            37.98,
+            50.87400000000001
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1992,
+            2003,
+            1992,
+            2003,
+            1999,
+            1998,
+            1993,
+            2001,
+            2000,
+            1998,
+            0
+          ],
+          "expected_distribution": [
+            0.09970468992442064,
+            0.100255268031433,
+            0.09970468992442064,
+            0.100255268031433,
+            0.10005505781070123,
+            0.1000050052555183,
+            0.09975474247960359,
+            0.10015516292106712,
+            0.10010511036588418,
+            0.1000050052555183,
+            0.0
+          ]
+        },
+        "billed_amount": {
+          "interior_edges": [
+            8812.039999999999,
+            12758.302000000001,
+            16610.618000000002,
+            21723.186,
+            30109.27,
+            40188.254,
+            52192.37600000001,
+            70457.458,
+            88539.01
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1998,
+            1998,
+            1998,
+            1998,
+            1997,
+            1998,
+            1998,
+            1998,
+            982,
+            3014,
+            0
+          ],
+          "expected_distribution": [
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.09995495270033536,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.04915160918964913,
+            0.15085840132138745,
+            0.0
+          ]
+        }
+      },
+      "baseline_id": "4eadab689bd33238f5815b95c39e80b9d52ebe389c6683bcb60951805664c6ad"
+    },
+    {
+      "task": "risk",
+      "model_name": "HealthcareRiskRFModel",
+      "model_version": "sha256:a2bbd0116e4e",
+      "model_source": "local_joblib",
+      "run_id": "cc02c21d843e4691a049604642a06835",
+      "schema_version": 1,
+      "training": {
+        "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+        "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+        "train_rows": 19816,
+        "test_rows_excluded": 5184,
+        "time_column": "visit_date",
+        "train_period": [
+          "2025-01-21",
+          "2026-01-01"
+        ],
+        "test_period_excluded": [
+          "2026-01-02",
+          "2026-01-20"
+        ],
+        "split_strategy": "chronological_complete_cutoff_day_in_test",
+        "features_are_retrospective_synthetic_course_data": true
+      },
+      "features": {
+        "age": {
+          "interior_edges": [
+            10.0,
+            19.0,
+            26.50000000000091,
+            35.0,
+            45.0,
+            53.0,
+            62.0,
+            72.0,
+            81.0
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1947,
+            1980,
+            2018,
+            1781,
+            2118,
+            1878,
+            2017,
+            2112,
+            1782,
+            2183,
+            0
+          ],
+          "expected_distribution": [
+            0.09825393621316109,
+            0.09991925716592652,
+            0.10183689947517158,
+            0.08987686717803794,
+            0.10688332660476382,
+            0.09477190149374243,
+            0.10178643520387566,
+            0.1065805409769883,
+            0.08992733144933387,
+            0.11016350423899879,
+            0.0
+          ]
+        },
+        "length_of_stay_hours": {
+          "interior_edges": [
+            8.63,
+            12.04,
+            15.04,
+            18.1,
+            21.59,
+            26.17,
+            31.37,
+            37.96,
+            50.894999999999996
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1976,
+            1981,
+            1984,
+            1971,
+            1995,
+            1979,
+            1980,
+            1986,
+            1982,
+            1982,
+            0
+          ],
+          "expected_distribution": [
+            0.09971740008074284,
+            0.09996972143722245,
+            0.10012111425111021,
+            0.09946507872426322,
+            0.10067622123536536,
+            0.0998687928946306,
+            0.09991925716592652,
+            0.10022204279370206,
+            0.10002018570851837,
+            0.10002018570851837,
+            0.0
+          ]
+        }
+      },
+      "baseline_id": "06009072db6640ad297a09fd4f9dc7871537a873f6b84bfd38088d7348afd5ce"
+    },
+    {
+      "task": "claim",
+      "model_name": "HealthcareClaimRFModel",
+      "model_version": "sha256:d103bef63922",
+      "model_source": "local_joblib",
+      "run_id": "53210127165d43519675a7a3b95dc718",
+      "schema_version": 1,
+      "training": {
+        "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+        "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+        "train_rows": 19979,
+        "test_rows_excluded": 5021,
+        "time_column": "billing_date",
+        "train_period": [
+          "2025-01-28",
+          "2026-01-16"
+        ],
+        "test_period_excluded": [
+          "2026-01-17",
+          "2026-01-20"
+        ],
+        "split_strategy": "chronological_complete_cutoff_day_in_test",
+        "features_are_retrospective_synthetic_course_data": true
+      },
+      "features": {
+        "age": {
+          "interior_edges": [
+            10.0,
+            19.0,
+            26.400000000000546,
+            35.0,
+            45.0,
+            53.0,
+            62.0,
+            72.0,
+            81.0
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1958,
+            2005,
+            2031,
+            1803,
+            2134,
+            1880,
+            2035,
+            2129,
+            1797,
+            2207,
+            0
+          ],
+          "expected_distribution": [
+            0.09800290304820061,
+            0.10035537314179889,
+            0.10165673957655538,
+            0.09024475699484459,
+            0.10681215276039842,
+            0.09409880374393113,
+            0.10185694979728716,
+            0.10656188998448371,
+            0.08994444166374693,
+            0.11046598928875319,
+            0.0
+          ]
+        },
+        "length_of_stay_hours": {
+          "interior_edges": [
+            8.65,
+            12.1,
+            15.05,
+            18.15,
+            21.66,
+            26.228000000000012,
+            31.37,
+            37.98,
+            50.87400000000001
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1992,
+            2003,
+            1992,
+            2003,
+            1999,
+            1998,
+            1993,
+            2001,
+            2000,
+            1998,
+            0
+          ],
+          "expected_distribution": [
+            0.09970468992442064,
+            0.100255268031433,
+            0.09970468992442064,
+            0.100255268031433,
+            0.10005505781070123,
+            0.1000050052555183,
+            0.09975474247960359,
+            0.10015516292106712,
+            0.10010511036588418,
+            0.1000050052555183,
+            0.0
+          ]
+        },
+        "billed_amount": {
+          "interior_edges": [
+            8812.039999999999,
+            12758.302000000001,
+            16610.618000000002,
+            21723.186,
+            30109.27,
+            40188.254,
+            52192.37600000001,
+            70457.458,
+            88539.01
+          ],
+          "missing_bin": 10,
+          "boundary_rule": "searchsorted right; unbounded outer bins; final bin is missing",
+          "expected_counts": [
+            1998,
+            1998,
+            1998,
+            1998,
+            1997,
+            1998,
+            1998,
+            1998,
+            982,
+            3014,
+            0
+          ],
+          "expected_distribution": [
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.09995495270033536,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.1000050052555183,
+            0.04915160918964913,
+            0.15085840132138745,
+            0.0
+          ]
+        }
+      },
+      "baseline_id": "aeb8571c5b776b60c4eff37b903dd886a7bb1d51a1d13077dc17b0f8925bde59"
+    }
+  ]
+}

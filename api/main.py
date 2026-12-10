@@ -1,24 +1,31 @@
-"""Typed FastAPI prediction service with cached verified local models."""
+"""FastAPI serving and monitoring; local snapshots support Docker and Kubernetes."""
 from contextlib import asynccontextmanager
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from api.routers import claim, risk
+from api.routers import claim, monitoring, risk
 from api.services.model_loader import ModelStore, ModelUnavailable
+from monitoring.logger import PredictionLogger
 
 
-def create_app(store=None):
+def create_app(store=None, event_logger=None):
     @asynccontextmanager
     async def lifespan(application):
-        application.state.models = store if store is not None else ModelStore()
+        application.state.models = store if store is not None else ModelStore(source=os.environ.get("MODEL_SOURCE", "registry"))
         application.state.models.load_all()
-        yield
+        application.state.events = event_logger if event_logger is not None else PredictionLogger(application.state.models.root)
+        try:
+            yield
+        finally:
+            application.state.events.close()
 
-    application = FastAPI(title="Healthcare Prediction API", version="0.91.0", lifespan=lifespan,
+    application = FastAPI(title="Healthcare Prediction API", version="0.98.0", lifespan=lifespan,
         description="Local course demonstration using retrospective synthetic features and saved RF pipelines.")
     application.include_router(risk.router)
     application.include_router(claim.router)
+    application.include_router(monitoring.router)
 
     @application.get("/", tags=["Status"])
     def root():

@@ -1,0 +1,96 @@
+{
+  "task": "risk",
+  "model_name": "HealthcareRiskRFModel",
+  "model_version": "7",
+  "model_source": "mlflow_registry",
+  "run_id": "09e95a9004934d14be457877e8ddabce",
+  "feature": "length_of_stay_hours",
+  "window_size": 1000,
+  "min_records": 10,
+  "telemetry": {
+    "written": {
+      "audit": 20,
+      "features": 20
+    },
+    "write_failures": {
+      "audit": 0,
+      "features": 0
+    },
+    "predictions_without_baseline": 0,
+    "baseline_status": "loaded",
+    "delivery": "best_effort_in_process",
+    "retained_files_per_stream": 4
+  },
+  "baseline_id": "a1c7112d0e7cdd556256101bd7dd35c5d97dea1d305e8b1ca99906e8dae9bde5",
+  "records_used": 22,
+  "skipped": {
+    "malformed": 0,
+    "other_model_or_baseline": 26,
+    "duplicate": 0,
+    "invalid_bin": 0
+  },
+  "expected_distribution": [
+    0.09971740008074284,
+    0.09996972143722245,
+    0.10012111425111021,
+    0.09946507872426322,
+    0.10067622123536536,
+    0.0998687928946306,
+    0.09991925716592652,
+    0.10022204279370206,
+    0.10002018570851837,
+    0.10002018570851837,
+    0.0
+  ],
+  "interior_edges": [
+    8.63,
+    12.04,
+    15.04,
+    18.1,
+    21.59,
+    26.17,
+    31.37,
+    37.96,
+    50.894999999999996
+  ],
+  "missing_bin": 10,
+  "window_order": "last matching appended events across retained files",
+  "status": "significant_drift",
+  "psi": 12.433346581062757,
+  "actual_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22,
+    0,
+    0
+  ],
+  "actual_distribution": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "first_event_time": "2026-12-11T00:13:44.135547+00:00",
+  "last_event_time": "2026-12-11T00:22:12.334478+00:00",
+  "smoothing_epsilon": 1e-06,
+  "thresholds": {
+    "stable_below": 0.1,
+    "significant_at_or_above": 0.2
+  },
+  "action": "Review source data and labels; evaluate a retraining candidate before promotion.",
+  "automatic_retraining": false,
+  "limitation": "Univariate feature shift is not proof of accuracy loss or concept drift."
+}
