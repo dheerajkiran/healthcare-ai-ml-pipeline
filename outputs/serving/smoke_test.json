@@ -1,0 +1,80 @@
+{
+  "api": "http://127.0.0.1:8000",
+  "health": {
+    "status": "ready",
+    "models": {
+      "risk": true,
+      "claim": true
+    }
+  },
+  "predictions": {
+    "risk": {
+      "prediction": "Medium",
+      "probabilities": {
+        "High": 0.4647922339106099,
+        "Low": 0.019980580067846095,
+        "Medium": 0.5152271860215439
+      },
+      "confidence": 0.5152271860215439,
+      "model_name": "HealthcareRiskRFModel",
+      "model_version": "7",
+      "model_source": "mlflow_registry",
+      "model_alias": "production",
+      "prediction_id": "b243e39c-f65c-411e-bf15-3bd615cc1c35"
+    },
+    "claim": {
+      "prediction": "Pending",
+      "probabilities": {
+        "Paid": 0.20725788173005594,
+        "Pending": 0.4013009884264791,
+        "Rejected": 0.39144112984346485
+      },
+      "confidence": 0.4013009884264791,
+      "model_name": "HealthcareClaimRFModel",
+      "model_version": "4",
+      "model_source": "mlflow_registry",
+      "model_alias": "staging",
+      "prediction_id": "8a93ead7-ed7d-4890-aa64-2c2a1e4ebf81"
+    }
+  },
+  "payloads": {
+    "risk": {
+      "age": 52,
+      "gender": "M",
+      "city": "Bangalore",
+      "insurance_provider": "CareOne",
+      "chronic_flag": 1,
+      "department": "Cardiology",
+      "visit_type": "ER",
+      "doctor_id": 101,
+      "length_of_stay_hours": 48.0,
+      "days_since_registration": 300,
+      "visit_frequency": 4,
+      "avg_los_per_patient": 36.5,
+      "visit_month": 3,
+      "visit_dayofweek": 2
+    },
+    "claim": {
+      "age": 52,
+      "gender": "M",
+      "city": "Bangalore",
+      "insurance_provider": "CareOne",
+      "chronic_flag": 1,
+      "department": "Cardiology",
+      "visit_type": "ER",
+      "doctor_id": 101,
+      "length_of_stay_hours": 48.0,
+      "days_since_registration": 300,
+      "visit_frequency": 4,
+      "avg_los_per_patient": 36.5,
+      "visit_month": 3,
+      "visit_dayofweek": 2,
+      "risk_score": "High",
+      "billed_amount": 65000.0,
+      "provider_rejection_rate": 0.257,
+      "high_cost_visit_flag": 1
+    }
+  },
+  "invalid_input_status": 422,
+  "swagger_status": 200
+}

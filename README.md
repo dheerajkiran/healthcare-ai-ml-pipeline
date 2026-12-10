@@ -2,7 +2,7 @@
 
 Course: AI System Design & MLOps: From Raw Data to AWS Kubernetes, by Rahul Sahay.
 
-This commit includes phase 5: lectures 68-77. The repository grows cumulatively with each course phase.
+This commit includes phase 6: lectures 78-91. The repository grows cumulatively with each course phase.
 
 Completed phases:
 
@@ -11,5 +11,6 @@ Completed phases:
 - add claim modeling and verified model exports (lectures 45-52)
 - add MLflow registry and training pipelines (lectures 53-67)
 - version datasets, models and reproducible stages (lectures 68-77)
+- add typed FastAPI and Gradio prediction apps (lectures 78-91)
 
 Instructor references retain their original attribution. Model artifacts use the project’s documented export/DVC workflow.

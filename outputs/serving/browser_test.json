@@ -1,0 +1,14 @@
+{
+  "risk": {
+    "prediction": "Medium",
+    "confidence": "51.5%",
+    "matches_api": true,
+    "screenshot": "gradio-risk.png"
+  },
+  "claim": {
+    "prediction": "Pending",
+    "confidence": "40.1%",
+    "matches_api": true,
+    "screenshot": "gradio-claim.png"
+  }
+}
