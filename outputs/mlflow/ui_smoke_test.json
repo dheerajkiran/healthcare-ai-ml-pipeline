@@ -1,0 +1,7 @@
+{
+  "tracking_uri": "http://127.0.0.1:5000",
+  "health": "OK",
+  "ui_status": 200,
+  "resolved_version": "4",
+  "prediction": "Medium"
+}

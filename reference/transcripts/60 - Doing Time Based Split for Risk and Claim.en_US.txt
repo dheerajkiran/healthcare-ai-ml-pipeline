@@ -1,0 +1,13 @@
+All right, so now here, what we are going to do here is we are going to copy the same thing which we have done previously from the time-based split, right? So let's do that and this was a step four. So I would just come here and I would do this as step four. And first of all, I would do that create separate data sets for both, you know, risk and claim.
+
+So I would say that risk df equals df.copy, I'll keep one copy and claim df equals again df.copy, right? So this is done and why is that, is that risk df is already defined? Not really, right? I'm just cross-checking there because risk RF model is there and df is there. So df is there, why is that complaining and it's df, what's wrong here? Did I need to run this all again?
+
+So let's run all, let's see that. Yeah, so it looks like I was just cleaning up all the files here, closing that and this also gets closed. So it has lost that the last run itself, anyways. Now the next thing here is from step five, which is going to be, you know, we need to split that time-based split, I would just say time-based split and the very first thing we'll do for, you know what, for our, you know, let me just put it here using visit date.
+
+So this is for the risk one, right? Because we sorted it this on the visit date and then based on the 80% calculation on the left side is going to be the train, on the right side is going to be the test and likewise X train risk, X test risk, like from S train risk features, risk test, you know, risk features and then risk target, risk target.
+
+So this is how we, you know, do the time-based split and this is where 20,000, 5,000 on those it's done. Now I would do the same thing. I would say that step six, time-based split again, but for claim, right? So and this is going to be on billing date, right? And this is a straightforward thing because basically we are just, you know, utilizing the same thing, which we have done during training in the MLflow itself.
+
+And that is what we are doing here. So just let me come here and paste that. And you see that everything is on the same line. This is billing date. We are sorting on the billing date and we are doing, so this is on 18 columns and you see that train period also and how this is going through and exactly same thing. Now we are going to have this, you know, start doing this MLflow.
+
+So let's do that into the next video itself.

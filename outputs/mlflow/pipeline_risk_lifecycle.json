@@ -1,0 +1,124 @@
+{
+  "task": "risk",
+  "origin": "pipeline",
+  "run_id": "09e95a9004934d14be457877e8ddabce",
+  "experiment_id": "1",
+  "model_uri": "models:/m-e5115781318446f7bde533a6dc19f6a3",
+  "tracking_uri": "sqlite:////Users/dheerajkiran/Desktop/AI System Design and MLOps/healthcare-ai-ml-pipeline/mlflow.db",
+  "metrics": {
+    "accuracy": 0.9334490740740741,
+    "weighted_f1": 0.9333599607772943,
+    "macro_f1": 0.9323346694168357,
+    "target_recall": 0.9350348027842227,
+    "train_accuracy": 0.9385849818328623,
+    "majority_baseline_accuracy": 0.47357253086419754,
+    "high_recall": 0.9350348027842227
+  },
+  "provenance": {
+    "task": "risk",
+    "origin": "pipeline",
+    "features": [
+      "age",
+      "gender",
+      "city",
+      "insurance_provider",
+      "chronic_flag",
+      "department",
+      "visit_type",
+      "doctor_id",
+      "length_of_stay_hours",
+      "days_since_registration",
+      "visit_frequency",
+      "avg_los_per_patient",
+      "visit_month",
+      "visit_dayofweek"
+    ],
+    "target": "risk_score",
+    "time_column": "visit_date",
+    "train_rows": 19816,
+    "test_rows": 5184,
+    "train_period": [
+      "2025-01-21",
+      "2026-01-01"
+    ],
+    "test_period": [
+      "2026-01-02",
+      "2026-01-20"
+    ],
+    "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+    "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+    "limitations": "Retrospective synthetic course features. Passing local demo thresholds is not clinical/financial validation.",
+    "code_sha256": "723f5927305342a7593c8af3fa3de50fc6cc4c2183d80efd1e9977c9ec6c9910"
+  },
+  "registered_model_name": "HealthcareRiskRFModel",
+  "registered_version": "7",
+  "eligible": true,
+  "promoted": true,
+  "production_version_before": "6",
+  "production_version_after": "7",
+  "accuracy_threshold": 0.55,
+  "recall_threshold": 0.7,
+  "local_roundtrip": {
+    "rows_checked": 5184,
+    "predictions_equal": true,
+    "sha256": "832a7fe006255c7424950d245a31c9495e50fc0d7ac743cbbad7a30e17590acf"
+  },
+  "registry_roundtrip": {
+    "rows_checked": 5184,
+    "predictions_equal": true
+  },
+  "smoke_test": {
+    "model_name": "HealthcareRiskRFModel",
+    "version": "7",
+    "run_id": "09e95a9004934d14be457877e8ddabce",
+    "predictions": [
+      "Medium",
+      "Low",
+      "Low",
+      "Low",
+      "Medium"
+    ],
+    "records": [
+      {
+        "timestamp": "2026-12-10T23:52:25.942985+00:00",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "7",
+        "run_id": "09e95a9004934d14be457877e8ddabce",
+        "input_hash": "e384779b1c6c3b8e36fb4a79f8cef555fd4d707b35c6c604d2e2526e81361c2e",
+        "prediction": "Medium"
+      },
+      {
+        "timestamp": "2026-12-10T23:52:25.943154+00:00",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "7",
+        "run_id": "09e95a9004934d14be457877e8ddabce",
+        "input_hash": "689f71cf82d42e73643bff23ef8b70e2b4fe2575a5dd45d4988e2e68cd69002c",
+        "prediction": "Low"
+      },
+      {
+        "timestamp": "2026-12-10T23:52:25.943213+00:00",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "7",
+        "run_id": "09e95a9004934d14be457877e8ddabce",
+        "input_hash": "66b25665ef8fb8d7013c7d3de1fa748c34f467e9900073faba932e45847e0de5",
+        "prediction": "Low"
+      },
+      {
+        "timestamp": "2026-12-10T23:52:25.943263+00:00",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "7",
+        "run_id": "09e95a9004934d14be457877e8ddabce",
+        "input_hash": "e5061813962f60b690bccba9bc059c584b29fc076050ce5f1b81609cbb28098b",
+        "prediction": "Low"
+      },
+      {
+        "timestamp": "2026-12-10T23:52:25.943308+00:00",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "7",
+        "run_id": "09e95a9004934d14be457877e8ddabce",
+        "input_hash": "0a4f8b9e7f28a62d42295e7cd648299c9f8763f715dfae17f58bc8011103fffd",
+        "prediction": "Medium"
+      }
+    ]
+  }
+}

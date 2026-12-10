@@ -1,0 +1,57 @@
+{
+  "task": "claim",
+  "origin": "saved",
+  "run_id": "e086fac5c84d49709fd0598f677359be",
+  "experiment_id": "2",
+  "model_uri": "models:/m-e3f7dfa47fd14f3ba41ee25b870cc1b4",
+  "tracking_uri": "sqlite:////Users/dheerajkiran/Desktop/AI System Design and MLOps/healthcare-ai-ml-pipeline/mlflow.db",
+  "metrics": {
+    "accuracy": 0.5030870344552878,
+    "weighted_f1": 0.4905946341448458,
+    "macro_f1": 0.4065090063974804,
+    "target_recall": 0.30842911877394635,
+    "train_accuracy": 0.8586015316081886,
+    "majority_baseline_accuracy": 0.5544712208723361,
+    "rejected_recall": 0.30842911877394635
+  },
+  "provenance": {
+    "task": "claim",
+    "origin": "saved",
+    "features": [
+      "age",
+      "gender",
+      "city",
+      "insurance_provider",
+      "chronic_flag",
+      "department",
+      "visit_type",
+      "doctor_id",
+      "length_of_stay_hours",
+      "risk_score",
+      "billed_amount",
+      "days_since_registration",
+      "visit_frequency",
+      "avg_los_per_patient",
+      "provider_rejection_rate",
+      "visit_month",
+      "visit_dayofweek",
+      "high_cost_visit_flag"
+    ],
+    "target": "claim_status",
+    "time_column": "billing_date",
+    "train_rows": 19979,
+    "test_rows": 5021,
+    "train_period": [
+      "2025-01-28",
+      "2026-01-16"
+    ],
+    "test_period": [
+      "2026-01-17",
+      "2026-01-20"
+    ],
+    "source_sha256": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+    "schema_sha256": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+    "limitations": "Retrospective synthetic course features. Passing local demo thresholds is not clinical/financial validation.",
+    "code_sha256": "723f5927305342a7593c8af3fa3de50fc6cc4c2183d80efd1e9977c9ec6c9910"
+  }
+}

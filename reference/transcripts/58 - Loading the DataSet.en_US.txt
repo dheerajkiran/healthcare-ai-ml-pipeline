@@ -1,0 +1,11 @@
+All right, so now let's look at this, the data set here. And I would just say this is a step two and I'll say that load the data set, right? And for that, I would be using this data frame and let's say bd.read underscore CSV. You know, read underscore CSV. And in here, I'm just going to provide that, you know, our outputs. And here we are going to load that model table. Dot CSV.
+
+As you can see that this is navigating fine, so that's an indication we are going to the right direction, at least from loading the CSV file. And parse dates. And here we are going to parse for our dates like, so it's going to be registration date. And then likewise, it's going to be visit date. Date. And likewise, it's going to be billing date. Date. Right? And that's correct.
+
+So what is, this is going to do that, it's going to load the final process data set and converts date columns into date time. Right, so if I just run this, so this is fine. Now I can, here itself, I can just do that. Print, just for the confirmation sake, you know, data set loaded. And yeah, data loaded, I would say. Data load loaded. And I can just copy the same thing.
+
+And then we can also print the shape of that, right? And for that, we are just going to say that df.shape. And let's say that df.head. And let's print that. What is wrong here? Oops, this is same. Yeah, so first five rows, you can see that. So what we have done here is we have loaded the data set. Right? And this is the final process data sets and then converts the date columns into date time, right?
+
+So because this string is not going to work whenever we are going to work with ML, right? So this we have already seen that. Now the next piece which comes here is like feature engineering data set, right? So for that, we are going to load the feature schema rather than writing the code again here because we already got this feature schema, right? So we are going to utilize this.
+
+So let's do that next.

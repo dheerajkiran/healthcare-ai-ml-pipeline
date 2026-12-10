@@ -1,0 +1,4 @@
+origin,task,run_id,model,version,accuracy,target_recall,eligible,promoted
+saved,risk,a9ce1cd3ce594c1bb60b1503e81fb58a,HealthcareRiskRFModel,6,0.9334490740740741,0.9350348027842227,True,True
+pipeline,risk,09e95a9004934d14be457877e8ddabce,HealthcareRiskRFModel,7,0.9334490740740741,0.9350348027842227,True,True
+pipeline,claim,e42c923d40fa4871b7153490f1a4df29,HealthcareClaimRFModel,4,0.5024895439155547,0.3275862068965517,False,False
