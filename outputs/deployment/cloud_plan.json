@@ -1,0 +1,38 @@
+{
+  "status": "planned_not_deployed",
+  "account_id": "000000000000",
+  "region": "us-east-1",
+  "github_repository": "OWNER/REPOSITORY",
+  "artifacts": {
+    "bucket": "replace-with-your-unique-healthcare-dvc-bucket",
+    "dvc_url": "s3://replace-with-your-unique-healthcare-dvc-bucket/dvc-store",
+    "versioning": true,
+    "public_access": false
+  },
+  "images": {
+    "api": "000000000000.dkr.ecr.us-east-1.amazonaws.com/healthcare-api",
+    "gradio": "000000000000.dkr.ecr.us-east-1.amazonaws.com/healthcare-gradio"
+  },
+  "eks": {
+    "name": "healthcare-eks",
+    "version": "1.36",
+    "managed_nodes": 2,
+    "node_type": "t3.large"
+  },
+  "public_services": [
+    "healthcare-api",
+    "healthcare-gradio"
+  ],
+  "ongoing_charges": [
+    "EKS control plane",
+    "EC2 managed nodes and EBS",
+    "two NLBs",
+    "S3/ECR storage and transfer"
+  ],
+  "mutating_commands": [
+    "provision",
+    "push-artifacts",
+    "deploy"
+  ],
+  "scope": "Synthetic course application; cloud publication is separate from clinical validation."
+}

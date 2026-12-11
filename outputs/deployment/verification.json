@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-12-11T21:41:33.398411+00:00",
+  "lectures": "1\u2013123",
+  "execution_scope": "local only",
+  "pytest": {
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 144.02
+  },
+  "third_party_warnings": 1,
+  "portable_ci": {
+    "passed": 25,
+    "environment": "fresh isolated minimal CI runtime",
+    "aws_credentials_required": false
+  },
+  "notebooks": {
+    "count": 14,
+    "all_code_executed": true,
+    "saved_error_outputs": 0,
+    "executed_this_extension": [
+      "12_Docker_and_Image_Publishing.ipynb",
+      "13_CICD_Kubernetes_and_Final_Verification.ipynb"
+    ],
+    "earlier_notebooks": "Existing verified outputs retained; overview prose updated with unchanged code outputs."
+  },
+  "dvc_status": {},
+  "workflow_lint": {
+    "tool": "actionlint v1.7.12",
+    "status": "passed"
+  },
+  "cloudformation_lint": {
+    "tool": "cfn-lint",
+    "status": "passed",
+    "execution": "local schema validation"
+  },
+  "kubernetes_aws_overlay": {
+    "server_dry_run": "passed",
+    "actually_applied": false
+  },
+  "compose": {
+    "status": "passed",
+    "api": "http://127.0.0.1:8000",
+    "ui": "http://127.0.0.1:7860",
+    "both_native_predictions_and_UI_callbacks": true
+  },
+  "kubernetes": {
+    "status": "passed",
+    "api": "http://127.0.0.1:8001",
+    "ui": "http://127.0.0.1:7861",
+    "both_native_predictions_and_UI_callbacks": true,
+    "cluster_receipt": "local_cluster.json"
+  },
+  "source_integrity": {
+    "transcripts": 123,
+    "preserved_diagrams": 16,
+    "checksummed_files": 202
+  },
+  "deferred": [
+    "AWS resource provisioning",
+    "S3/ECR transfers",
+    "EKS deployment",
+    "hosted GitHub Actions execution",
+    "GitHub push",
+    "public cloud endpoint testing"
+  ],
+  "cloud_resources_created": false,
+  "github_remote_changes": false
+}

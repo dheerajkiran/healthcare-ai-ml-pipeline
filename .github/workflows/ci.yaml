@@ -1,0 +1,74 @@
+name: CI Pipeline
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/ci.txt
+      - name: Install model-compatible test runtime
+        run: python -m pip install -r requirements/ci.txt
+      - name: Test routes, schema, deployment contracts
+        run: python -m pytest tests/test_routes.py tests/test_schema.py tests/test_deployment.py -q
+      - name: Validate Compose and Kubernetes rendering
+        run: |
+          docker compose config --quiet
+          kubectl kustomize k8s/overlays/aws > /tmp/healthcare-manifests.yaml
+  restored-artifacts:
+    needs: contracts
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DVC_S3_URL != '' && vars.AWS_DVC_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      DVC_S3_URL: ${{ vars.DVC_S3_URL }}
+      DVC_SITE_CACHE_DIR: ${{ github.workspace }}/.runtime/dvc-site-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install test runtime and isolated DVC S3 tooling
+        run: |
+          python -m pip install -r requirements/ci.txt
+          python -m venv .runtime/cloud-venv
+          .runtime/cloud-venv/bin/python -m pip install -r requirements/cloud.txt
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DVC_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Restore DVC artifacts from the configured S3 prefix
+        run: |
+          .runtime/cloud-venv/bin/python -m dvc remote add --local --force s3store "$DVC_S3_URL"
+          .runtime/cloud-venv/bin/python -m dvc pull -r s3store
+      - name: Validate restored models and the exact release bundle
+        run: |
+          python -m pytest tests/test_artifacts.py -q
+          python scripts/build_release.py --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-release-${{ github.sha }}
+          path: outputs/deployment/release_manifest.json
+  cloud-status:
+    needs: contracts
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (vars.DVC_S3_URL == '' || vars.AWS_DVC_ROLE_ARN == '')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '::notice::Local contracts passed. S3 artifact checks and cloud delivery are deferred until the AWS repository variables are configured.'

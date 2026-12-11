@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-11T21:36:58.345731+00:00",
+  "revision": "uncommitted",
+  "files": {
+    "models/claim_model_complete_pipeline.joblib": "d103bef63922fa507358ac08ad3a83478826581172f9ea4f99fbad15a307995b",
+    "models/risk_model_complete_pipeline.joblib": "a2bbd0116e4e4fbb88a1cc108806e78048f748e6e2a11d4e5369b3ea4747a71a",
+    "outputs/corrected/model_table_engineered.csv": "348fde0d56ef6b89deb550b044eb2ce34512348f4b71a55b473515732083e96f",
+    "outputs/dvc/claim/run.json": "a00d9c46a73702f16145255ef15c6d10d8788c6df8c98a514c753286834bf32a",
+    "outputs/dvc/feature_schema.json": "6017665f1912de706bccdaefc023558ff72f5363725e66c8e67c3fa139efe8e6",
+    "outputs/dvc/risk/run.json": "1eff07a3ff0d7b7b6680defe345c41fb46723e4c14f5913aa751d90ee0984a14",
+    "outputs/feature_schema.json": "b8d4ca719ef50a3f79bfe2bd0838546725c184bbe973907e5ef844f1a6fb24a1",
+    "outputs/monitoring/feature_baseline.json": "4d9b81b81e83a78f4932819d0447e614576ce025acd4d425fc7f99ee79e06d5e"
+  },
+  "models": {
+    "risk": {
+      "name": "HealthcareRiskRFModel",
+      "version": "sha256:a2bbd0116e4e",
+      "source": "local_joblib",
+      "run_id": "cc02c21d843e4691a049604642a06835",
+      "baseline_id": "06009072db6640ad297a09fd4f9dc7871537a873f6b84bfd38088d7348afd5ce",
+      "features": [
+        "age",
+        "gender",
+        "city",
+        "insurance_provider",
+        "chronic_flag",
+        "department",
+        "visit_type",
+        "doctor_id",
+        "length_of_stay_hours",
+        "days_since_registration",
+        "visit_frequency",
+        "avg_los_per_patient",
+        "visit_month",
+        "visit_dayofweek"
+      ],
+      "example_result": {
+        "prediction": "Medium",
+        "probabilities": {
+          "High": 0.4647922339106099,
+          "Low": 0.019980580067846095,
+          "Medium": 0.5152271860215439
+        },
+        "confidence": 0.5152271860215439,
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "sha256:a2bbd0116e4e",
+        "model_source": "local_joblib",
+        "model_alias": null,
+        "prediction_id": null
+      }
+    },
+    "claim": {
+      "name": "HealthcareClaimRFModel",
+      "version": "sha256:d103bef63922",
+      "source": "local_joblib",
+      "run_id": "53210127165d43519675a7a3b95dc718",
+      "baseline_id": "aeb8571c5b776b60c4eff37b903dd886a7bb1d51a1d13077dc17b0f8925bde59",
+      "features": [
+        "age",
+        "gender",
+        "city",
+        "insurance_provider",
+        "chronic_flag",
+        "department",
+        "visit_type",
+        "doctor_id",
+        "length_of_stay_hours",
+        "risk_score",
+        "billed_amount",
+        "days_since_registration",
+        "visit_frequency",
+        "avg_los_per_patient",
+        "provider_rejection_rate",
+        "visit_month",
+        "visit_dayofweek",
+        "high_cost_visit_flag"
+      ],
+      "example_result": {
+        "prediction": "Pending",
+        "probabilities": {
+          "Paid": 0.20725788173005594,
+          "Pending": 0.4013009884264791,
+          "Rejected": 0.39144112984346485
+        },
+        "confidence": 0.4013009884264791,
+        "model_name": "HealthcareClaimRFModel",
+        "model_version": "sha256:d103bef63922",
+        "model_source": "local_joblib",
+        "model_alias": null,
+        "prediction_id": null
+      }
+    }
+  },
+  "bundle_sha256": "cdcce75963943653f5cf90e2618e5457cd2d0ec1e0b8b37b483b411d0ddd0dc3",
+  "scope": "Retrospective synthetic course models; release does not promote claim model in MLflow."
+}

@@ -1,0 +1,6 @@
+{
+  "requested_scope": "Local implementation through lecture 123",
+  "aws_deployment": "not_requested_in_current_scope",
+  "github_push": "deferred_per_local_only_instruction",
+  "cloud_resources_created": false
+}

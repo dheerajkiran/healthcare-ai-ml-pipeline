@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sha256:b6667ab5789cc7810e1eaae3e79da2e090e458ef08252897131dd9088033aacd",
+    "tags": [
+      "healthcare-api:local"
+    ],
+    "size_bytes": 722565014,
+    "user": "10001:10001",
+    "revision": "uncommitted",
+    "architecture": "arm64"
+  },
+  {
+    "id": "sha256:0191ad0fda94089d9d70401a00f899e9db0bd1d3c30b79b0de8bd75a84dc1e2a",
+    "tags": [
+      "healthcare-gradio:local"
+    ],
+    "size_bytes": 653938660,
+    "user": "10001:10001",
+    "revision": "uncommitted",
+    "architecture": "arm64"
+  }
+]

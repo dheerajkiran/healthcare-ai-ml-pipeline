@@ -1,0 +1,246 @@
+{
+  "api_url": "http://127.0.0.1:8001",
+  "ui_url": "http://127.0.0.1:7861",
+  "health": {
+    "status": "ready",
+    "models": {
+      "risk": true,
+      "claim": true
+    }
+  },
+  "tasks": {
+    "risk": {
+      "prediction": {
+        "prediction": "Medium",
+        "probabilities": {
+          "High": 0.4647922339106099,
+          "Low": 0.019980580067846095,
+          "Medium": 0.5152271860215439
+        },
+        "confidence": 0.5152271860215439,
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "sha256:a2bbd0116e4e",
+        "model_source": "local_joblib",
+        "model_alias": null,
+        "prediction_id": "41acb33c-4ae4-4fe7-981c-1160325bac5f"
+      },
+      "unique_predictions_checked": 10,
+      "matches_native_probabilities": true,
+      "ui_callback_matches_api": true,
+      "monitoring": {
+        "task": "risk",
+        "model_name": "HealthcareRiskRFModel",
+        "model_version": "sha256:a2bbd0116e4e",
+        "model_source": "local_joblib",
+        "run_id": "cc02c21d843e4691a049604642a06835",
+        "feature": "length_of_stay_hours",
+        "window_size": 10,
+        "min_records": 10,
+        "telemetry": {
+          "written": {
+            "audit": 11,
+            "features": 11
+          },
+          "write_failures": {
+            "audit": 0,
+            "features": 0
+          },
+          "predictions_without_baseline": 0,
+          "baseline_status": "loaded",
+          "delivery": "best_effort_in_process",
+          "retained_files_per_stream": 4
+        },
+        "baseline_id": "06009072db6640ad297a09fd4f9dc7871537a873f6b84bfd38088d7348afd5ce",
+        "records_used": 10,
+        "skipped": {
+          "malformed": 0,
+          "other_model_or_baseline": 0,
+          "duplicate": 0,
+          "invalid_bin": 0
+        },
+        "expected_distribution": [
+          0.09971740008074284,
+          0.09996972143722245,
+          0.10012111425111021,
+          0.09946507872426322,
+          0.10067622123536536,
+          0.0998687928946306,
+          0.09991925716592652,
+          0.10022204279370206,
+          0.10002018570851837,
+          0.10002018570851837,
+          0.0
+        ],
+        "interior_edges": [
+          8.63,
+          12.04,
+          15.04,
+          18.1,
+          21.59,
+          26.17,
+          31.37,
+          37.96,
+          50.894999999999996
+        ],
+        "missing_bin": 10,
+        "window_order": "last matching appended events across retained files",
+        "status": "significant_drift",
+        "psi": 12.433346581062757,
+        "actual_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        "actual_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "first_event_time": "2026-12-11T21:39:32.090081+00:00",
+        "last_event_time": "2026-12-11T21:39:32.290034+00:00",
+        "smoothing_epsilon": 1e-06,
+        "thresholds": {
+          "stable_below": 0.1,
+          "significant_at_or_above": 0.2
+        },
+        "action": "Review source data and labels; evaluate a retraining candidate before promotion.",
+        "automatic_retraining": false,
+        "limitation": "Univariate feature shift is not proof of accuracy loss or concept drift."
+      }
+    },
+    "claim": {
+      "prediction": {
+        "prediction": "Pending",
+        "probabilities": {
+          "Paid": 0.20725788173005594,
+          "Pending": 0.4013009884264791,
+          "Rejected": 0.39144112984346485
+        },
+        "confidence": 0.4013009884264791,
+        "model_name": "HealthcareClaimRFModel",
+        "model_version": "sha256:d103bef63922",
+        "model_source": "local_joblib",
+        "model_alias": null,
+        "prediction_id": "d9d2adf1-1fa0-40ab-8afc-30ff99e5fb57"
+      },
+      "unique_predictions_checked": 10,
+      "matches_native_probabilities": true,
+      "ui_callback_matches_api": true,
+      "monitoring": {
+        "task": "claim",
+        "model_name": "HealthcareClaimRFModel",
+        "model_version": "sha256:d103bef63922",
+        "model_source": "local_joblib",
+        "run_id": "53210127165d43519675a7a3b95dc718",
+        "feature": "length_of_stay_hours",
+        "window_size": 10,
+        "min_records": 10,
+        "telemetry": {
+          "written": {
+            "audit": 22,
+            "features": 22
+          },
+          "write_failures": {
+            "audit": 0,
+            "features": 0
+          },
+          "predictions_without_baseline": 0,
+          "baseline_status": "loaded",
+          "delivery": "best_effort_in_process",
+          "retained_files_per_stream": 4
+        },
+        "baseline_id": "aeb8571c5b776b60c4eff37b903dd886a7bb1d51a1d13077dc17b0f8925bde59",
+        "records_used": 10,
+        "skipped": {
+          "malformed": 0,
+          "other_model_or_baseline": 11,
+          "duplicate": 0,
+          "invalid_bin": 0
+        },
+        "expected_distribution": [
+          0.09970468992442064,
+          0.100255268031433,
+          0.09970468992442064,
+          0.100255268031433,
+          0.10005505781070123,
+          0.1000050052555183,
+          0.09975474247960359,
+          0.10015516292106712,
+          0.10010511036588418,
+          0.1000050052555183,
+          0.0
+        ],
+        "interior_edges": [
+          8.65,
+          12.1,
+          15.05,
+          18.15,
+          21.66,
+          26.228000000000012,
+          31.37,
+          37.98,
+          50.87400000000001
+        ],
+        "missing_bin": 10,
+        "window_order": "last matching appended events across retained files",
+        "status": "significant_drift",
+        "psi": 12.431322053858402,
+        "actual_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        "actual_distribution": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "first_event_time": "2026-12-11T21:39:32.363756+00:00",
+        "last_event_time": "2026-12-11T21:39:32.540769+00:00",
+        "smoothing_epsilon": 1e-06,
+        "thresholds": {
+          "stable_below": 0.1,
+          "significant_at_or_above": 0.2
+        },
+        "action": "Review source data and labels; evaluate a retraining candidate before promotion.",
+        "automatic_retraining": false,
+        "limitation": "Univariate feature shift is not proof of accuracy loss or concept drift."
+      }
+    }
+  },
+  "invalid_input_status": 422,
+  "status": "passed",
+  "traffic": "Synthetic repeated examples; concentrated PSI is expected and is not an operational population finding."
+}

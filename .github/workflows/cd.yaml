@@ -1,0 +1,74 @@
+name: CD Pipeline
+on:
+  workflow_run:
+    workflows: [CI Pipeline]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: healthcare-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.DEPLOY_ENABLED == 'true' && vars.DVC_S3_URL != '' && vars.AWS_DVC_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      DVC_S3_URL: ${{ vars.DVC_S3_URL }}
+      EKS_CLUSTER_NAME: ${{ vars.EKS_CLUSTER_NAME }}
+      EKS_VERSION: ${{ vars.EKS_VERSION }}
+      TESTED_REVISION: ${{ github.event.workflow_run.head_sha }}
+      DVC_SITE_CACHE_DIR: ${{ github.workspace }}/.runtime/dvc-site-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install model-compatible runtime and isolated DVC S3 tooling
+        run: |
+          python -m pip install -r requirements/ci.txt
+          python -m venv .runtime/cloud-venv
+          .runtime/cloud-venv/bin/python -m pip install -r requirements/cloud.txt
+      - name: Generate and validate the target configuration
+        run: python scripts/write_cloud_config.py
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Install a matching Kubernetes client
+        run: |
+          version="$(aws eks describe-cluster --name "$EKS_CLUSTER_NAME" --query cluster.version --output text)"
+          curl -fsSL "https://dl.k8s.io/release/stable-${version}.txt" -o /tmp/kubectl-version
+          patch="$(cat /tmp/kubectl-version)"
+          curl -fsSL "https://dl.k8s.io/release/${patch}/bin/linux/amd64/kubectl" -o /tmp/kubectl
+          curl -fsSL "https://dl.k8s.io/release/${patch}/bin/linux/amd64/kubectl.sha256" -o /tmp/kubectl.sha256
+          cd /tmp
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+          chmod +x kubectl
+          mkdir -p "$GITHUB_WORKSPACE/.runtime/bin"
+          mv kubectl "$GITHUB_WORKSPACE/.runtime/bin/kubectl"
+      - name: Restore, verify, build, push digests, apply, and wait for rollout
+        run: python scripts/cloud.py deploy --revision "$TESTED_REVISION"
+      - name: Discover and test both public services
+        run: python scripts/verify_cloud_endpoints.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: deployment-${{ github.event.workflow_run.head_sha }}
+          path: |
+            outputs/deployment/release_manifest.json
+            outputs/deployment/deployment_receipt.json
+            outputs/deployment/cloud_endpoints.json
+            outputs/deployment/kubernetes-rendered.yaml

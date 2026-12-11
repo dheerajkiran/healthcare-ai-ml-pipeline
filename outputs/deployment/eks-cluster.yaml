@@ -1,0 +1,16 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: healthcare-eks
+  region: us-east-1
+  version: '1.36'
+iam:
+  withOIDC: true
+managedNodeGroups:
+- name: course-workers
+  instanceType: t3.large
+  desiredCapacity: 2
+  minSize: 2
+  maxSize: 2
+  volumeSize: 30
+  amiFamily: AmazonLinux2023

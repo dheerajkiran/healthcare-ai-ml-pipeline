@@ -1,0 +1,79 @@
+{
+  "scope": "Actual local OrbStack cluster; no AWS resources",
+  "client_version": "v1.36.5",
+  "server_version": "v1.36.5+orb1",
+  "nodes": [
+    {
+      "name": "orbstack",
+      "ready": true
+    }
+  ],
+  "deployments": [
+    {
+      "name": "healthcare-api",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1
+    },
+    {
+      "name": "healthcare-gradio",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1
+    }
+  ],
+  "pods": [
+    {
+      "name": "healthcare-api-79fc5ff55c-nzlbj",
+      "phase": "Running",
+      "containers": [
+        {
+          "name": "api",
+          "ready": true,
+          "image": "healthcare-api:local",
+          "image_id": "docker-pullable://healthcare-api@sha256:b6667ab5789cc7810e1eaae3e79da2e090e458ef08252897131dd9088033aacd"
+        }
+      ]
+    },
+    {
+      "name": "healthcare-gradio-6c845c6b7f-zxmcv",
+      "phase": "Running",
+      "containers": [
+        {
+          "name": "gradio",
+          "ready": true,
+          "image": "healthcare-gradio:local",
+          "image_id": "docker-pullable://healthcare-gradio@sha256:0191ad0fda94089d9d70401a00f899e9db0bd1d3c30b79b0de8bd75a84dc1e2a"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "healthcare-api",
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "name": "http",
+          "port": 80,
+          "protocol": "TCP",
+          "targetPort": "http"
+        }
+      ]
+    },
+    {
+      "name": "healthcare-gradio",
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "name": "http",
+          "port": 80,
+          "protocol": "TCP",
+          "targetPort": "http"
+        }
+      ]
+    }
+  ],
+  "aws_overlay_server_dry_run": "passed; not applied",
+  "public_cloud_endpoints": []
+}

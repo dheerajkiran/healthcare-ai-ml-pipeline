@@ -1,0 +1,138 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Healthcare course private artifact storage, immutable ECR repositories, and scoped GitHub OIDC roles.
+Parameters:
+  BucketName: {Type: String}
+  GitHubRepository: {Type: String, AllowedPattern: '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+'}
+  ClusterName: {Type: String}
+  APIRepository: {Type: String, Default: healthcare-api}
+  GradioRepository: {Type: String, Default: healthcare-gradio}
+  ExistingOIDCProviderArn: {Type: String, Default: ''}
+Conditions:
+  CreateProvider: {Fn::Equals: [{Ref: ExistingOIDCProviderArn}, '']}
+Resources:
+  Artifacts:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: {Ref: BucketName}
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules: [{ObjectOwnership: BucketOwnerEnforced}]
+  ArtifactsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: {Ref: Artifacts}
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - {Fn::GetAtt: [Artifacts, Arn]}
+              - {Fn::Sub: '${Artifacts.Arn}/*'}
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+  API:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      RepositoryName: {Ref: APIRepository}
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration: {ScanOnPush: true}
+  Gradio:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      RepositoryName: {Ref: GradioRepository}
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration: {ScanOnPush: true}
+  GitHubOIDC:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  ReadRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated:
+                Fn::If: [CreateProvider, {Ref: GitHubOIDC}, {Ref: ExistingOIDCProviderArn}]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: {Fn::Sub: 'repo:${GitHubRepository}:ref:refs/heads/main'}
+      Policies:
+        - PolicyName: ReadDVC
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: {Fn::GetAtt: [Artifacts, Arn]}
+                Condition: {StringLike: {'s3:prefix': ['dvc-store', 'dvc-store/*']}}
+              - Effect: Allow
+                Action: [s3:GetObject]
+                Resource: {Fn::Sub: '${Artifacts.Arn}/dvc-store/*'}
+              - Effect: Allow
+                Action: [s3:GetBucketLocation]
+                Resource: {Fn::GetAtt: [Artifacts, Arn]}
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated:
+                Fn::If: [CreateProvider, {Ref: GitHubOIDC}, {Ref: ExistingOIDCProviderArn}]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: {Fn::Sub: 'repo:${GitHubRepository}:environment:production'}
+      Policies:
+        - PolicyName: DeployCourse
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: [ecr:GetAuthorizationToken], Resource: '*'}
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:InitiateLayerUpload, ecr:UploadLayerPart, ecr:CompleteLayerUpload, ecr:PutImage, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer, ecr:DescribeImages]
+                Resource: [{Fn::GetAtt: [API, Arn]}, {Fn::GetAtt: [Gradio, Arn]}]
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: {Fn::GetAtt: [Artifacts, Arn]}
+                Condition: {StringLike: {'s3:prefix': ['dvc-store', 'dvc-store/*']}}
+              - Effect: Allow
+                Action: [s3:GetObject]
+                Resource: {Fn::Sub: '${Artifacts.Arn}/dvc-store/*'}
+              - Effect: Allow
+                Action: [s3:GetBucketLocation]
+                Resource: {Fn::GetAtt: [Artifacts, Arn]}
+              - Effect: Allow
+                Action: [eks:DescribeCluster]
+                Resource: {Fn::Sub: 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:cluster/${ClusterName}'}
+Outputs:
+  ReadRoleArn: {Value: {Fn::GetAtt: [ReadRole, Arn]}}
+  DeployRoleArn: {Value: {Fn::GetAtt: [DeployRole, Arn]}}
+  DVCRemote: {Value: {Fn::Sub: 's3://${Artifacts}/dvc-store'}}
+  APIRepository: {Value: {Fn::GetAtt: [API, RepositoryUri]}}
+  GradioRepository: {Value: {Fn::GetAtt: [Gradio, RepositoryUri]}}

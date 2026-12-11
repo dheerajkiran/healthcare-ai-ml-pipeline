@@ -21,7 +21,7 @@ def create_app(store=None, event_logger=None):
         finally:
             application.state.events.close()
 
-    application = FastAPI(title="Healthcare Prediction API", version="0.98.0", lifespan=lifespan,
+    application = FastAPI(title="Healthcare Prediction API", version="1.23.0", lifespan=lifespan,
         description="Local course demonstration using retrospective synthetic features and saved RF pipelines.")
     application.include_router(risk.router)
     application.include_router(claim.router)
@@ -37,6 +37,10 @@ def create_app(store=None, event_logger=None):
         ready = {task: task in models.models for task in ("risk", "claim")}
         return JSONResponse({"status": "ready" if all(ready.values()) else "degraded", "models": ready},
                             status_code=200 if all(ready.values()) else 503)
+
+    @application.get("/live", tags=["Status"])
+    def live():
+        return {"status": "alive"}
 
     @application.exception_handler(ModelUnavailable)
     async def unavailable(request, error):
