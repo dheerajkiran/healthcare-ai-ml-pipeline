@@ -1,12 +1,18 @@
 # Healthcare AI & MLOps pipeline
 
-The supplied healthcare AI and MLOps course is implemented through **lecture 123 — Conclusion**, with execution completed **locally**. It includes SQL/EDA, risk/claim modeling, MLflow, DVC, FastAPI/Gradio, audit/PSI monitoring, Docker Compose, CI/CD workflows, cloud infrastructure configuration, and a verified local Kubernetes deployment. AWS provisioning and GitHub publishing are deferred.
+The supplied healthcare AI and MLOps course is implemented through **lecture 123 — Conclusion**, with execution completed **locally**. It includes SQL/EDA, risk/claim modeling, MLflow, DVC, FastAPI/Gradio, audit/PSI monitoring, Docker Compose, CI/CD workflows, cloud infrastructure configuration, and a verified local Kubernetes deployment. AWS provisioning remains deferred. The project is published privately on GitHub with separate course-phase commits.
 
 Open the running [Docker UI](http://127.0.0.1:7860), [Docker API docs](http://127.0.0.1:8000/docs), [local Kubernetes UI](http://127.0.0.1:7861), or [local Kubernetes API docs](http://127.0.0.1:8001/docs). Kubernetes access uses the running loopback service forwards. See [final deployment guide](docs/DEPLOYMENT.md) for reproduction and scope.
 
 The two scenarios have separate databases and output directories. Rerunning corrected data will not overwrite the original analysis. All source CSVs remain unchanged.
 
 Verified locally: **116 tests**, **14 executed notebooks**, **25 fresh-environment CI checks**, clean DVC status, and both actual Docker/Kubernetes application paths. The final receipts are under `outputs/deployment/`.
+
+## GitHub publication
+
+The project is published privately at [https://github.com/dheerajkiran/healthcare-ai-ml-pipeline](https://github.com/dheerajkiran/healthcare-ai-ml-pipeline). The completed work is split into nine course-phase commits, followed by a publication documentation update. See [phase-by-phase commit links](docs/GIT_PHASES.md) or [the full commit history](https://github.com/dheerajkiran/healthcare-ai-ml-pipeline/commits/main/).
+
+The local completion receipts describe the earlier local-only verification. This later GitHub publication enables the portable CI checks; AWS resources, DVC S3 transfers, ECR/EKS deployment, and cloud delivery remain deferred. [GitHub Actions](https://github.com/dheerajkiran/healthcare-ai-ml-pipeline/actions).
 
 ## Open the notebooks
 
@@ -175,7 +181,7 @@ bash scripts/local_deploy.sh compose
 bash scripts/local_deploy.sh kubernetes
 ```
 
-The final walkthroughs are notebooks 12/13. Both deployments are checked against native model probabilities, both real Gradio callbacks, validation, and PSI. The local Kubernetes base uses private Services and explicit loopback forwarding. CI/CD definitions, scoped S3/ECR/OIDC resources, EKS configuration, exact tested-commit/digest delivery, and public-Service verification are prepared for future cloud use. No cloud deployment or hosted workflow success is claimed. See [deployment guide](docs/DEPLOYMENT.md) and `outputs/deployment/`.
+The final walkthroughs are notebooks 12/13. Both deployments are checked against native model probabilities, both real Gradio callbacks, validation, and PSI. The local Kubernetes base uses private Services and explicit loopback forwarding. CI/CD definitions, scoped S3/ECR/OIDC resources, EKS configuration, exact tested-commit/digest delivery, and public-Service verification are prepared for future cloud use. The saved receipts document local execution. Current hosted CI status is available in GitHub Actions; no cloud deployment is claimed. See [deployment guide](docs/DEPLOYMENT.md) and `outputs/deployment/`.
 
 ## Project contents
 

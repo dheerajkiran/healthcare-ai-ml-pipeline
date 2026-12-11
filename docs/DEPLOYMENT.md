@@ -1,8 +1,10 @@
 # Final implementation through lecture 123
 
+**Publication update — December 12, 2026:** The completed project has subsequently been pushed to a [private GitHub repository](https://github.com/dheerajkiran/healthcare-ai-ml-pipeline) in separate course phases. The portable CI workflow is triggered by publication; its current status is visible in [GitHub Actions](https://github.com/dheerajkiran/healthcare-ai-ml-pipeline/actions). The local completion evidence below records the earlier local-only execution. AWS resources and cloud deployment remain deferred.
+
 The project is complete for the requested **local scope**. Separate API/UI Docker images, Docker Compose, route/schema/artifact tests, release verification, GitHub Actions workflows, private S3/ECR infrastructure templates, EKS configuration, Kubernetes manifests, immutable delivery, and final endpoint checks are implemented. Docker Compose and an actual local Kubernetes cluster are exercised with real model predictions and Gradio callbacks.
 
-AWS provisioning, S3 transfer, ECR publishing, hosted GitHub Actions, GitHub pushes, EKS rollout, and public cloud URLs are **deferred**. Prepared files and offline validation do not represent a cloud deployment. No AWS resources were created. The earlier AWS authentication was separate from deployment; credentials remain under ignored `.runtime/`, outside image build contexts and published artifacts.
+AWS provisioning, S3 transfer, ECR publishing, artifact-backed cloud workflow checks, EKS rollout, and public cloud URLs are **deferred**. Prepared files and offline validation do not represent a cloud deployment. No AWS resources were created. The earlier AWS authentication was separate from deployment; credentials remain under ignored `.runtime/`, outside image build contexts and published artifacts.
 
 ## Open the running local applications
 
