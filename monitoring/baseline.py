@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.utils import hash_input
+from monitoring.hashing import hash_input
 
 FEATURES = {"risk": ("age", "length_of_stay_hours"),
             "claim": ("age", "length_of_stay_hours", "billed_amount")}

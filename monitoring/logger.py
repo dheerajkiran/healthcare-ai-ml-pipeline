@@ -7,7 +7,7 @@ from pathlib import Path
 import threading
 
 from monitoring.baseline import BaselineStore, bin_index, identity
-from src.utils import hash_input
+from monitoring.hashing import hash_input
 
 logger = logging.getLogger(__name__)
 
